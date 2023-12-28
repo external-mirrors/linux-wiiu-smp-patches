@@ -29,10 +29,16 @@ Copy the patches again:
 /usr/powerpc-espresso-linux-gnu/etc/portage/sys-libs/glibc/glibc-2.38-espresso.patch
 ```
 
-Crossdev now works as usual. If you want a gcc that *runs on* PowerPC, do:
+Then we need to make sure any gcc we build also has the right cpu flags:
 ```
-EXTRA_ECONF="--with-cpu=espresso" powerpc-espresso-linux-gnu-emerge --ask gcc
+# /usr/powerpc-espresso-linux-gnu/etc/portage/env/espresso.conf
+EXTRA_ECONF="--with-cpu=espresso"
+
+# /usr/powerpc-espresso-linux-gnu/etc/portage/package.env
+sys-devel/gcc espresso.conf
 ```
+
+Crossdev now works as usual.
 
 ## Using (crosstool-ng)
 
