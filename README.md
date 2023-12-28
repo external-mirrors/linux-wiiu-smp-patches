@@ -54,3 +54,23 @@ CT_KERNEL_LINUX=y
 CT_GLIBC_KERNEL_VERSION_CHOSEN=y
 CT_GLIBC_MIN_KERNEL_VERSION="4.19.0"
 ```
+
+## Testing
+
+The basic idea is that any stwcx should have a dcbst before it. So we can come up with a horrible test command:
+
+```shell
+powerpc-espresso-linux-gnu-objdump -d lib/libc.so.6 | grep -B1 stwcx | grep -v 'stwcx\|dcbst\|--'
+```
+
+This will disassemble libc.so, look for stwcx and print the instruction that came before it, then filter out expected instructions (stwcx, dcbst) and the -- seperator. So this prints "instructions that came before stwcx that aren't dcbst".
+
+To investigate further, remove the last grep and maybe increase the context (I like `-B4`). There are sometimes some false positives where you get `dcbst, or, stwcx` or the like.
+
+We can turn this into a `find` command to scan an entire system:
+
+```shell
+find lib/ -executable -print -exec sh -c "powerpc-espresso-linux-gnu-objdump -d {} | grep -B1 stwcx | grep -v 'stwcx\|dcbst\|--'" \; 2>/dev/null
+```
+
+It will print the filenames as it scans, that's normal.
