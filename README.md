@@ -25,8 +25,8 @@ I'm not sure `--with-cpu` is the most Gentoo-y way to do this, need to check wit
 
 Copy the patches again:
 ```
-/usr/powerpc-espresso-linux-gnu/etc/portage/sys-devel/gcc/gcc-13.2.0-espresso-cpu.patch
-/usr/powerpc-espresso-linux-gnu/etc/portage/sys-libs/glibc/glibc-2.38-espresso.patch
+/usr/powerpc-espresso-linux-gnu/etc/portage/patches/sys-devel/gcc/gcc-13.2.0-espresso-cpu.patch
+/usr/powerpc-espresso-linux-gnu/etc/portage/patches/sys-libs/glibc/glibc-2.38-espresso.patch
 ```
 
 Then we need to make sure any gcc we build also has the right cpu flags:
