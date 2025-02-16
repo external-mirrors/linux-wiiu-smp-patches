@@ -18,7 +18,7 @@ Copy the patches into the appropriate folders:
 
 Then bootstrap your crossdev:
 ```shell
-crossdev --genv 'EXTRA_ECONF="--with-cpu=espresso"' --target powerpc-espresso-linux-gnu
+crossdev --genv 'EXTRA_ECONF="--with-cpu=espresso"' --target powerpc-espresso-linux-gnu --libc 2.38 --gcc 13.2.0
 ```
 
 I'm not sure `--with-cpu` is the most Gentoo-y way to do this, need to check with the crossdev folks.
