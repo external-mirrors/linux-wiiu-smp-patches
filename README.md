@@ -38,6 +38,13 @@ EXTRA_ECONF="--with-cpu=espresso"
 sys-devel/gcc espresso.conf
 ```
 
+Prevent anything too new from being installed (the patches won't apply cleanly):
+```
+# /usr/powerpc-espresso-linux-gnu/etc/portage/package.mask
+>=sys-libs/glibc-2.39
+>sys-devel/gcc-13.2.0
+```
+
 Crossdev now works as usual.
 
 ## Using (crosstool-ng)
