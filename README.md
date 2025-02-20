@@ -12,20 +12,20 @@ I'm pretty new to Gentoo crossdev, so not 100% sure on this, but here's what I t
 
 Copy the patches into the appropriate folders:
 ```
-/etc/portage/patches/cross-powerpc-espresso-linux-gnu/gcc/gcc-13.2.0-espresso-cpu.patch
+/etc/portage/patches/cross-powerpc-espresso-linux-gnu/gcc/gcc-14.2.1-espresso-cpu.patch
 /etc/portage/patches/cross-powerpc-espresso-linux-gnu/glibc/glibc-2.38-espresso.patch
 ```
 
 Then bootstrap your crossdev:
 ```shell
-crossdev --genv 'EXTRA_ECONF="--with-cpu=espresso"' --target powerpc-espresso-linux-gnu --libc 2.38 --gcc 13.2.0
+crossdev --genv 'EXTRA_ECONF="--with-cpu=espresso"' --target powerpc-espresso-linux-gnu --libc 2.40 --gcc 14.2.1_p20241221
 ```
 
-I'm not sure `--with-cpu` is the most Gentoo-y way to do this, need to check with the crossdev folks.
+I'm not sure `--with-cpu` is the most Gentoo-y way to do this, need to check with the crossdev folks. Fixing the gcc patch version shouldn't also be needed, but any vaguer and I ended up with 13.3.9999 which the patch doesn't apply to.
 
 Copy the patches again:
 ```
-/usr/powerpc-espresso-linux-gnu/etc/portage/patches/sys-devel/gcc/gcc-13.2.0-espresso-cpu.patch
+/usr/powerpc-espresso-linux-gnu/etc/portage/patches/sys-devel/gcc/gcc-14.2.1-espresso-cpu.patch
 /usr/powerpc-espresso-linux-gnu/etc/portage/patches/sys-libs/glibc/glibc-2.38-espresso.patch
 ```
 
@@ -41,8 +41,8 @@ sys-devel/gcc espresso.conf
 Prevent anything too new from being installed (the patches won't apply cleanly):
 ```
 # /usr/powerpc-espresso-linux-gnu/etc/portage/package.mask
->=sys-libs/glibc-2.39
->sys-devel/gcc-13.2.0
+>=sys-libs/glibc-2.41
+>=sys-libs/gcc-14.3.9999
 ```
 
 Crossdev now works as usual.
