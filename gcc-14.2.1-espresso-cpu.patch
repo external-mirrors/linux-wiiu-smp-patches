@@ -1,6 +1,6 @@
 diff '--color=auto' -rup gcc-14-20241221.old/gcc/config/rs6000/7xx.md gcc-14-20241221/gcc/config/rs6000/7xx.md
---- gcc-14-20241221.old/gcc/config/rs6000/7xx.md        2025-02-20 13:57:34.608349795 +1100
-+++ gcc-14-20241221/gcc/config/rs6000/7xx.md    2025-02-20 14:00:13.591468537 +1100
+--- gcc-14-20241221.old/gcc/config/rs6000/7xx.md	2025-02-20 13:57:34.608349795 +1100
++++ gcc-14-20241221/gcc/config/rs6000/7xx.md	2025-02-20 14:00:13.591468537 +1100
 @@ -47,79 +47,79 @@
  
  (define_insn_reservation "ppc750-load" 2
@@ -23,8 +23,8 @@ diff '--color=auto' -rup gcc-14-20241221.old/gcc/config/rs6000/7xx.md gcc-14-202
  
  (define_insn_reservation "ppc750-integer" 1
    (and (ior (eq_attr "type" "integer,insert,trap,cntlz,isel")
-            (and (eq_attr "type" "add,logical,shift,exts")
-                 (eq_attr "dot" "no")))
+ 	    (and (eq_attr "type" "add,logical,shift,exts")
+ 		 (eq_attr "dot" "no")))
 -       (eq_attr "cpu" "ppc750,ppc7400"))
 +       (eq_attr "cpu" "ppc750,ppc7400,espresso"))
    "ppc750_du,iu1_7xx|iu2_7xx")
@@ -70,8 +70,8 @@ diff '--color=auto' -rup gcc-14-20241221.old/gcc/config/rs6000/7xx.md gcc-14-202
  
  (define_insn_reservation "ppc750-compare" 2
    (and (ior (eq_attr "type" "cmp")
-            (and (eq_attr "type" "add,logical,shift,exts")
-                 (eq_attr "dot" "yes")))
+ 	    (and (eq_attr "type" "add,logical,shift,exts")
+ 		 (eq_attr "dot" "yes")))
 -       (eq_attr "cpu" "ppc750,ppc7400"))
 +       (eq_attr "cpu" "ppc750,ppc7400,espresso"))
    "ppc750_du,(iu1_7xx|iu2_7xx)")
@@ -141,20 +141,20 @@ diff '--color=auto' -rup gcc-14-20241221.old/gcc/config/rs6000/7xx.md gcc-14-202
  
  ;; Altivec
 diff '--color=auto' -rup gcc-14-20241221.old/gcc/config/rs6000/driver-rs6000.cc gcc-14-20241221/gcc/config/rs6000/driver-rs6000.cc
---- gcc-14-20241221.old/gcc/config/rs6000/driver-rs6000.cc      2025-02-20 13:57:34.610349821 +1100
-+++ gcc-14-20241221/gcc/config/rs6000/driver-rs6000.cc  2025-02-20 14:00:13.591468537 +1100
+--- gcc-14-20241221.old/gcc/config/rs6000/driver-rs6000.cc	2025-02-20 13:57:34.610349821 +1100
++++ gcc-14-20241221/gcc/config/rs6000/driver-rs6000.cc	2025-02-20 14:00:13.591468537 +1100
 @@ -508,6 +508,7 @@ static const struct asm_name asm_names[]
-   { "630",     "-mppc64" },
-   { "740",     "-mppc" },
-   { "750",     "-mppc" },
+   { "630",	"-mppc64" },
+   { "740",	"-mppc" },
+   { "750",	"-mppc" },
 +  { "espresso", "-mppc" },
-   { "G3",      "-mppc" },
-   { "7400",    "-mppc %{!mvsx:%{!maltivec:-maltivec}}" },
-   { "7450",    "-mppc %{!mvsx:%{!maltivec:-maltivec}}" },
+   { "G3",	"-mppc" },
+   { "7400",	"-mppc %{!mvsx:%{!maltivec:-maltivec}}" },
+   { "7450",	"-mppc %{!mvsx:%{!maltivec:-maltivec}}" },
 Only in gcc-14-20241221/gcc/config/rs6000: driver-rs6000.cc.orig
 diff '--color=auto' -rup gcc-14-20241221.old/gcc/config/rs6000/rs6000-c.cc gcc-14-20241221/gcc/config/rs6000/rs6000-c.cc
---- gcc-14-20241221.old/gcc/config/rs6000/rs6000-c.cc   2025-02-20 13:57:34.612349848 +1100
-+++ gcc-14-20241221/gcc/config/rs6000/rs6000-c.cc       2025-02-20 14:00:13.595468590 +1100
+--- gcc-14-20241221.old/gcc/config/rs6000/rs6000-c.cc	2025-02-20 13:57:34.612349848 +1100
++++ gcc-14-20241221/gcc/config/rs6000/rs6000-c.cc	2025-02-20 14:00:13.595468590 +1100
 @@ -649,6 +649,8 @@ rs6000_cpu_cpp_builtins (cpp_reader *pfi
    /* Used by lwarx/stwcx. errata work-around.  */
    if (rs6000_cpu == PROCESSOR_PPC405)
@@ -166,8 +166,8 @@ diff '--color=auto' -rup gcc-14-20241221.old/gcc/config/rs6000/rs6000-c.cc gcc-1
      builtin_define ("__NO_LWSYNC__");
 Only in gcc-14-20241221/gcc/config/rs6000: rs6000-c.cc.orig
 diff '--color=auto' -rup gcc-14-20241221.old/gcc/config/rs6000/rs6000-cpus.def gcc-14-20241221/gcc/config/rs6000/rs6000-cpus.def
---- gcc-14-20241221.old/gcc/config/rs6000/rs6000-cpus.def       2025-02-20 13:57:34.612349848 +1100
-+++ gcc-14-20241221/gcc/config/rs6000/rs6000-cpus.def   2025-02-20 14:00:13.595468590 +1100
+--- gcc-14-20241221.old/gcc/config/rs6000/rs6000-cpus.def	2025-02-20 13:57:34.612349848 +1100
++++ gcc-14-20241221/gcc/config/rs6000/rs6000-cpus.def	2025-02-20 14:00:13.595468590 +1100
 @@ -203,6 +203,7 @@ RS6000_CPU ("740", PROCESSOR_PPC750, OPT
  RS6000_CPU ("7400", PROCESSOR_PPC7400, POWERPC_7400_MASK)
  RS6000_CPU ("7450", PROCESSOR_PPC7450, POWERPC_7400_MASK)
@@ -178,20 +178,20 @@ diff '--color=auto' -rup gcc-14-20241221.old/gcc/config/rs6000/rs6000-cpus.def g
  RS6000_CPU ("823", PROCESSOR_MPCCORE, OPTION_MASK_SOFT_FLOAT)
 Only in gcc-14-20241221/gcc/config/rs6000: rs6000-cpus.def.orig
 diff '--color=auto' -rup gcc-14-20241221.old/gcc/config/rs6000/rs6000-logue.cc gcc-14-20241221/gcc/config/rs6000/rs6000-logue.cc
---- gcc-14-20241221.old/gcc/config/rs6000/rs6000-logue.cc       2025-02-20 13:57:34.612349848 +1100
-+++ gcc-14-20241221/gcc/config/rs6000/rs6000-logue.cc   2025-02-20 14:00:13.597468617 +1100
+--- gcc-14-20241221.old/gcc/config/rs6000/rs6000-logue.cc	2025-02-20 13:57:34.612349848 +1100
++++ gcc-14-20241221/gcc/config/rs6000/rs6000-logue.cc	2025-02-20 14:00:13.597468617 +1100
 @@ -4318,6 +4318,7 @@ rs6000_emit_epilogue (enum epilogue_type
    bool using_mtcr_multiple = (rs6000_tune == PROCESSOR_PPC601
-                              || rs6000_tune == PROCESSOR_PPC603
-                              || rs6000_tune == PROCESSOR_PPC750
-+                             || rs6000_tune == PROCESSOR_ESPRESSO
-                              || optimize_size);
+ 			      || rs6000_tune == PROCESSOR_PPC603
+ 			      || rs6000_tune == PROCESSOR_PPC750
++			      || rs6000_tune == PROCESSOR_ESPRESSO
+ 			      || optimize_size);
  
    /* Restore via the backchain when we have a large frame, since this
 Only in gcc-14-20241221/gcc/config/rs6000: rs6000-logue.cc.orig
 diff '--color=auto' -rup gcc-14-20241221.old/gcc/config/rs6000/rs6000-opts.h gcc-14-20241221/gcc/config/rs6000/rs6000-opts.h
---- gcc-14-20241221.old/gcc/config/rs6000/rs6000-opts.h 2025-02-20 13:57:34.612349848 +1100
-+++ gcc-14-20241221/gcc/config/rs6000/rs6000-opts.h     2025-02-20 14:00:13.599468643 +1100
+--- gcc-14-20241221.old/gcc/config/rs6000/rs6000-opts.h	2025-02-20 13:57:34.612349848 +1100
++++ gcc-14-20241221/gcc/config/rs6000/rs6000-opts.h	2025-02-20 14:00:13.599468643 +1100
 @@ -40,6 +40,7 @@ enum processor_type
     PROCESSOR_PPC750,
     PROCESSOR_PPC7400,
@@ -201,8 +201,8 @@ diff '--color=auto' -rup gcc-14-20241221.old/gcc/config/rs6000/rs6000-opts.h gcc
     PROCESSOR_PPC403,
     PROCESSOR_PPC405,
 diff '--color=auto' -rup gcc-14-20241221.old/gcc/config/rs6000/rs6000-tables.opt gcc-14-20241221/gcc/config/rs6000/rs6000-tables.opt
---- gcc-14-20241221.old/gcc/config/rs6000/rs6000-tables.opt     2025-02-20 13:57:34.613349861 +1100
-+++ gcc-14-20241221/gcc/config/rs6000/rs6000-tables.opt 2025-02-20 14:02:23.828204187 +1100
+--- gcc-14-20241221.old/gcc/config/rs6000/rs6000-tables.opt	2025-02-20 13:57:34.613349861 +1100
++++ gcc-14-20241221/gcc/config/rs6000/rs6000-tables.opt	2025-02-20 14:02:23.828204187 +1100
 @@ -96,107 +96,110 @@ EnumValue
  Enum(rs6000_cpu_opt_value) String(750) Value(22)
  
@@ -352,15 +352,15 @@ diff '--color=auto' -rup gcc-14-20241221.old/gcc/config/rs6000/rs6000-tables.opt
 Only in gcc-14-20241221/gcc/config/rs6000: rs6000-tables.opt.orig
 Only in gcc-14-20241221/gcc/config/rs6000: rs6000-tables.opt.rej
 diff '--color=auto' -rup gcc-14-20241221.old/gcc/config/rs6000/rs6000.cc gcc-14-20241221/gcc/config/rs6000/rs6000.cc
---- gcc-14-20241221.old/gcc/config/rs6000/rs6000.cc     2025-02-20 13:57:34.613349861 +1100
-+++ gcc-14-20241221/gcc/config/rs6000/rs6000.cc 2025-02-20 14:00:13.594468577 +1100
+--- gcc-14-20241221.old/gcc/config/rs6000/rs6000.cc	2025-02-20 13:57:34.613349861 +1100
++++ gcc-14-20241221/gcc/config/rs6000/rs6000.cc	2025-02-20 14:00:13.594468577 +1100
 @@ -4652,6 +4652,7 @@ rs6000_option_override_internal (bool gl
  
        case PROCESSOR_PPC750:
        case PROCESSOR_PPC7400:
 +      case PROCESSOR_ESPRESSO:
-        rs6000_cost = &ppc750_cost;
-        break;
+ 	rs6000_cost = &ppc750_cost;
+ 	break;
  
 @@ -16826,6 +16827,10 @@ emit_store_conditional (machine_mode mod
    if (PPC405_ERRATUM77)
@@ -391,8 +391,8 @@ diff '--color=auto' -rup gcc-14-20241221.old/gcc/config/rs6000/rs6000.cc gcc-14-
    case PROCESSOR_PPC8548:
 Only in gcc-14-20241221/gcc/config/rs6000: rs6000.cc.orig
 diff '--color=auto' -rup gcc-14-20241221.old/gcc/config/rs6000/rs6000.h gcc-14-20241221/gcc/config/rs6000/rs6000.h
---- gcc-14-20241221.old/gcc/config/rs6000/rs6000.h      2025-02-20 13:57:34.613349861 +1100
-+++ gcc-14-20241221/gcc/config/rs6000/rs6000.h  2025-02-20 14:00:13.596468603 +1100
+--- gcc-14-20241221.old/gcc/config/rs6000/rs6000.h	2025-02-20 13:57:34.613349861 +1100
++++ gcc-14-20241221/gcc/config/rs6000/rs6000.h	2025-02-20 14:00:13.596468603 +1100
 @@ -77,6 +77,9 @@
  #define PPC405_ERRATUM77 0
  #endif
@@ -412,8 +412,8 @@ diff '--color=auto' -rup gcc-14-20241221.old/gcc/config/rs6000/rs6000.h gcc-14-2
    mcpu=7400: -mppc %{!mvsx:%{!maltivec:-maltivec}}; \
    mcpu=7450: -mppc %{!mvsx:%{!maltivec:-maltivec}}; \
 diff '--color=auto' -rup gcc-14-20241221.old/gcc/config/rs6000/rs6000.md gcc-14-20241221/gcc/config/rs6000/rs6000.md
---- gcc-14-20241221.old/gcc/config/rs6000/rs6000.md     2025-02-20 13:57:34.613349861 +1100
-+++ gcc-14-20241221/gcc/config/rs6000/rs6000.md 2025-02-20 14:00:13.599468643 +1100
+--- gcc-14-20241221.old/gcc/config/rs6000/rs6000.md	2025-02-20 13:57:34.613349861 +1100
++++ gcc-14-20241221/gcc/config/rs6000/rs6000.md	2025-02-20 14:00:13.599468643 +1100
 @@ -347,7 +347,7 @@
  ;; enumeration in rs6000-opts.h.
  (define_attr "cpu"
@@ -425,16 +425,15 @@ diff '--color=auto' -rup gcc-14-20241221.old/gcc/config/rs6000/rs6000.md gcc-14-
     power4,power5,power6,power7,power8,power9,power10,power11,
 Only in gcc-14-20241221/gcc/config/rs6000: rs6000.md.orig
 diff '--color=auto' -rup gcc-14-20241221.old/gcc/config/rs6000/sync.md gcc-14-20241221/gcc/config/rs6000/sync.md
---- gcc-14-20241221.old/gcc/config/rs6000/sync.md       2025-02-20 13:57:34.613349861 +1100
-+++ gcc-14-20241221/gcc/config/rs6000/sync.md   2025-02-20 14:00:13.600468656 +1100
+--- gcc-14-20241221.old/gcc/config/rs6000/sync.md	2025-02-20 13:57:34.613349861 +1100
++++ gcc-14-20241221/gcc/config/rs6000/sync.md	2025-02-20 14:00:13.600468656 +1100
 @@ -347,6 +347,13 @@
    "<stcx> %2,%y1"
    [(set_attr "type" "store_c")])
  
 +;; I am pretty sure VOID is correct since this actually affects a cache-block sized
 +;; chunk of memory
-+
- (define_insn "rs6000_dcbst"
++(define_insn "rs6000_dcbst"
 +  [(match_operand:VOID 0 "memory_operand" "=Z")]
 +  ""
 +  "dcbst %y0")
@@ -443,15 +442,15 @@ diff '--color=auto' -rup gcc-14-20241221.old/gcc/config/rs6000/sync.md gcc-14-20
  ;; lqarx/stqcrx. instructions.  Normal optimizations will eliminate this extra
  ;; copy on big endian systems.
 diff '--color=auto' -rup gcc-14-20241221.old/gcc/config.gcc gcc-14-20241221/gcc/config.gcc
---- gcc-14-20241221.old/gcc/config.gcc  2025-02-20 13:57:39.322412618 +1100
-+++ gcc-14-20241221/gcc/config.gcc      2025-02-20 14:00:13.600468656 +1100
+--- gcc-14-20241221.old/gcc/config.gcc	2025-02-20 13:57:39.322412618 +1100
++++ gcc-14-20241221/gcc/config.gcc	2025-02-20 14:00:13.600468656 +1100
 @@ -5604,7 +5604,7 @@ case "${target}" in
-                        | rs64 \
-                        | 401 | 403 | 405 | 405fp | 440 | 440fp | 464 | 464fp \
-                        | 476 | 476fp | 505 | 601 | 602 | 603 | 603e | ec603e \
--                       | 604 | 604e | 620 | 630 | 740 | 750 | 7400 | 7450 \
-+                       | 604 | 604e | 620 | 630 | 740 | 750 | 7400 | 7450 | espresso \
-                        | a2 | e300c[23] | 854[08] | e500mc | e500mc64 | e5500 | e6500 \
-                        | titan | 801 | 821 | 823 | 860 | 970 | G3 | G4 | G5 | cell)
-                                # OK
+ 			| rs64 \
+ 			| 401 | 403 | 405 | 405fp | 440 | 440fp | 464 | 464fp \
+ 			| 476 | 476fp | 505 | 601 | 602 | 603 | 603e | ec603e \
+-			| 604 | 604e | 620 | 630 | 740 | 750 | 7400 | 7450 \
++			| 604 | 604e | 620 | 630 | 740 | 750 | 7400 | 7450 | espresso \
+ 			| a2 | e300c[23] | 854[08] | e500mc | e500mc64 | e5500 | e6500 \
+ 			| titan | 801 | 821 | 823 | 860 | 970 | G3 | G4 | G5 | cell)
+ 				# OK
 Only in gcc-14-20241221/gcc: config.gcc.orig
